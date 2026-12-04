@@ -11,3 +11,25 @@ Design notes:
   • __str__ uses a generator expression with str.join() for a concise
     multi-line string without building an intermediate list manually.
 """
+from music_track import MusicTrack
+
+
+class Playlist:
+    def __init__(self):
+        self._tracks: list[MusicTrack] = []
+
+    @property
+    def tracks(self) -> list[MusicTrack]:
+        return list(self._tracks)
+
+    def add_track(self, track: MusicTrack) -> None:
+        self._tracks.append(track)
+
+    def clear_playlist(self) -> None:
+        self._tracks.clear()
+
+    def sort_by_release_year(self) -> None:
+        self._tracks.sort()
+
+    def __str__(self) -> str:
+        return "\n".join(str(t) for t in self._tracks)
