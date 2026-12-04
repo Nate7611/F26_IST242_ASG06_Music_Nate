@@ -23,7 +23,7 @@ import functools
 from artist import Artist
 from album import Album
 
-
+@functools.total_ordering
 class MusicTrack(ABC):
     def __init__(self, artist: Artist, album: Album, duration_seconds: float):
         self._artist = artist
