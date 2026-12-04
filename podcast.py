@@ -23,3 +23,28 @@ Podcast differs from Song in two ways:
             (Joe Rogan, Comedy) The Joe Rogan Experience active = True,
              debut year: 2009, duration: 02:30:00 is explicit: True
 """
+from artist import Artist
+from album import Album
+from music_track import MusicTrack
+
+
+class Podcast(MusicTrack):
+    def __init__(self, artist: Artist, album: Album,
+                 duration_seconds: float, is_explicit: bool = False):
+        super().__init__(artist, album, duration_seconds)
+        self._is_explicit = is_explicit
+
+    @property
+    def is_explicit(self) -> bool:
+        return self._is_explicit
+
+    def play_time_formatted(self) -> str:
+        total = int(self._duration_seconds)
+        hours, rest = divmod(total, 3600)
+        minutes, seconds = divmod(rest, 60)
+        return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+
+    def __str__(self) -> str:
+        return (f"({self._artist}) {self._album}, "
+                f"duration: {self.play_time_formatted()} "
+                f"is explicit: {self._is_explicit}")
