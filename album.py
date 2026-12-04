@@ -27,3 +27,10 @@ class Album:
     @property
     def years(self) -> list[int]:
         return list(self._years)
+      
+    @property
+    def debut_year(self) -> int:
+        return int(self._years[0])
+
+    def __str__(self) -> str:
+        return f"{self._title} active = {self._active}, debut year: {self.debut_year}"
