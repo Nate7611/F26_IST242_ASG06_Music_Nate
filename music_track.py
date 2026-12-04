@@ -52,3 +52,17 @@ class MusicTrack(ABC):
 
     def total_play_time(self, num_plays: int) -> float:
         return self._duration_seconds * num_plays
+    @functools.total_ordering
+
+    def __eq__(self, other) -> bool:
+        if not isinstance(other, MusicTrack):
+            return NotImplemented
+        return self.release_year == other.release_year
+
+    def __lt__(self, other) -> bool:
+        if not isinstance(other, MusicTrack):
+            return NotImplemented
+        return self.release_year < other.release_year
+
+    def __hash__(self) -> int:
+        return hash(self.release_year)
