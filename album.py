@@ -8,3 +8,22 @@ Key concepts to implement:
   • A *derived* property (debut_year) that computes its value from stored data
     rather than keeping a second field in sync.
 """
+class Album:
+    def __init__(self, title: str, active: bool, years: list[int]):
+        if not years:
+            raise ValueError(f"Album '{title}' requires a non-empty list of years.")
+        self._title = title
+        self._active = active
+        self._years = list(years)
+
+    @property
+    def title(self) -> str:
+        return self._title
+
+    @property
+    def active(self) -> bool:
+        return self._active
+
+    @property
+    def years(self) -> list[int]:
+        return list(self._years)
