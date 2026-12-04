@@ -1,3 +1,5 @@
+![alt text](image.png)
+
 Author name: Nate Downey
 
 Project spec:
