@@ -45,3 +45,10 @@ class MusicTrack(ABC):
     @property
     def release_year(self) -> int:
         return self._album.debut_year
+      
+    @abstractmethod
+    def play_time_formatted(self) -> str:
+        """Human-readable duration; format depends on the subclass."""
+
+    def total_play_time(self, num_plays: int) -> float:
+        return self._duration_seconds * num_plays
