@@ -17,3 +17,31 @@ Design decisions to implement:
   • __hash__ is defined to stay consistent with __eq__ (Python sets __hash__ to
     None when you define __eq__, making objects unhashable unless you fix it).
 """
+from abc import ABC, abstractmethod
+import functools
+
+from artist import Artist
+from album import Album
+
+
+class MusicTrack(ABC):
+    def __init__(self, artist: Artist, album: Album, duration_seconds: float):
+        self._artist = artist
+        self._album = album
+        self._duration_seconds = duration_seconds
+
+    @property
+    def artist(self) -> Artist:
+        return self._artist
+
+    @property
+    def album(self) -> Album:
+        return self._album
+
+    @property
+    def duration_seconds(self) -> float:
+        return self._duration_seconds
+
+    @property
+    def release_year(self) -> int:
+        return self._album.debut_year
